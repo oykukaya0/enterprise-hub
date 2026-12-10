@@ -170,3 +170,49 @@ has been prepared.
 
 Final baseline approval remains pending
 until the review checklist is completed.
+
+## 13. Automated Requirements Validation
+
+### Validation Date
+
+2026-12-10
+
+### Validation Tool
+
+`scripts/validate_requirements.py`
+
+### Validation Results
+
+| Category | Expected | Detected | Result |
+|---|---|---|---|
+| Functional Requirements | 50 | 50 | PASS |
+| Non-Functional Requirements | 25 | 25 | PASS |
+| Business Rules | 10 | 10 | PASS |
+| Access Control Rules | 12 | 12 | PASS |
+| User Stories | 30 | 30 | PASS |
+| Acceptance Criteria | 50 | 50 | PASS |
+
+### Summary
+
+- Total unique identifiers: 177
+- Documents checked for references: 7
+- Duplicate definitions: 0
+- Undefined references: 0
+- Total validation errors: 0
+- Overall result: PASS
+
+### Validation Limitations
+
+Automated validation confirms identifier uniqueness,
+expected identifier counts, and reference validity.
+
+Semantic consistency, requirement completeness,
+business logic correctness, and UML associations
+require separate review.
+
+### Future Integration
+
+The validation script is planned to be integrated
+into the GitHub Actions CI pipeline to automatically
+validate documentation changes during push and
+pull request events.
