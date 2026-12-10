@@ -57,7 +57,7 @@ Requirements shall be evaluated according to:
 | REV-004 | Complete request state transitions are missing | High | System Design | Open |
 | REV-005 | Cancellation rules after submission are undefined | Medium | Workflow Design | Open |
 | REV-006 | Detailed non-functional acceptance criteria are incomplete | High | Technical Design | Open |
-| REV-007 | Use case associations require verification | High | Requirements Review | Open |
+| REV-007 | Use case associations require verification | High | Requirements Review | Resolved |
 | REV-008 | Implementation issue mappings are pending | Medium | Development Planning | Open |
 | REV-009 | Performance benchmark conditions are incomplete | Medium | Performance Design | Open |
 | REV-010 | KPI calculation definitions are missing | Medium | Analytics Design | Open |
@@ -216,3 +216,49 @@ The validation script is planned to be integrated
 into the GitHub Actions CI pipeline to automatically
 validate documentation changes during push and
 pull request events.
+
+## 14. UML Use Case Diagram Validation
+
+### Validation Date
+
+2026-12-10
+
+### Validation Method
+
+- Draw.io XML structure inspection
+- Actor and use case identification
+- Association endpoint validation
+- Role permission matrix comparison
+- Visual inspection
+
+### Validation Results
+
+| Metric | Expected | Actual | Result |
+|---|---|---|---|
+| Actors | 6 | 6 | PASS |
+| Use Cases | 12 | 12 | PASS |
+| Associations | 27 | 27 | PASS |
+| Disconnected associations | 0 | 0 | PASS |
+| Invalid self-loops | 0 | 0 | PASS |
+| Association arrowheads | 0 | 0 | PASS |
+| Diagram pages | 1 | 1 | PASS |
+
+### Corrective Actions
+
+- Corrected disconnected association endpoints.
+- Removed invalid self-loop connections.
+- Corrected actor naming inconsistencies.
+- Removed unnecessary arrowheads.
+- Removed the unused diagram page.
+- Improved diagram layout and readability.
+- Verified associations against the role permission matrix.
+
+### Review Conclusion
+
+REV-007 is resolved for the current MVP use case diagram.
+
+The diagram represents selected core MVP use cases
+rather than every functional requirement.
+
+The editable DRAWIO source and SVG representation
+shall be maintained under version control.
