@@ -59,28 +59,28 @@ a substitute for backend authorization.
 
 ## 5. Access Control Rules
 
-- AC-001: Access shall be denied by default.
-- AC-002: Users shall only access authorized
+- ACL-001: Access shall be denied by default.
+- ACL-002: Users shall only access authorized
   organization resources.
-- AC-003: Permissions shall be validated on every
+- ACL-003: Permissions shall be validated on every
   protected API request.
-- AC-004: Users shall not approve their own
+- ACL-004: Users shall not approve their own
   purchase requests.
-- AC-005: Department managers shall only approve
+- ACL-005: Department managers shall only approve
   requests within their assigned departments.
-- AC-006: Financial approval shall be limited
+- ACL-006: Financial approval shall be limited
   to authorized finance managers.
-- AC-007: Procurement officers shall only process
+- ACL-007: Procurement officers shall only process
   fully approved purchase requests.
-- AC-008: Deactivated accounts shall not access
+- ACL-008: Deactivated accounts shall not access
   protected resources.
-- AC-009: Role changes shall be recorded in
+- ACL-009: Role changes shall be recorded in
   audit logs.
-- AC-010: Platform administrators shall not have
+- ACL-010: Platform administrators shall not have
   implicit access to tenant operational data.
-- AC-011: Organization administrators shall not
+- ACL-011: Organization administrators shall not
   assign platform-level administrative roles.
-- AC-012: Tenant membership shall be validated
+- ACL-012: Tenant membership shall be validated
   before accessing organization resources.
 
 ## 6. Security Principles
