@@ -1,101 +1,20 @@
-
 # EnterpriseHub
 
-An AI-powered, multi-tenant enterprise SaaS platform designed
-for resource management, workflow automation, and business
-intelligence.
+**Requirements engineering · Python · Multi-tenant business software**
 
-## Project Overview
+EnterpriseHub explores how to define and verify permissions, business rules and workflows before implementing a multi-tenant application. The working software in this repository is a documentation validator. The SaaS application is in the design phase.
 
-EnterpriseHub aims to help organizations manage their
-operational processes, automate approval workflows, analyze
-business data, and make data-driven decisions through a
-unified platform.
+## Review path
 
-## Planned Features
+1. Read the [project scope](docs/requirements/project-scope.md) and [user stories](docs/requirements/user-stories.md).
+2. Compare the [specification](docs/requirements/SRS.md) with the [role and permission matrix](docs/requirements/role-permission-matrix.md).
+3. Follow the [traceability matrix](docs/requirements/traceability-matrix.md) to the [acceptance criteria](docs/requirements/acceptance-criteria.md).
+4. Review the [open design decisions](docs/requirements/open-design-decisions.md) before changing a workflow.
 
-- Multi-tenant SaaS architecture
-- Organization and department management
-- Employee management
-- Role-based access control (RBAC)
-- Inventory and resource management
-- Procurement and approval workflows
-- Dynamic workflow engine
-- Business intelligence and data visualization
-- AI-powered decision support
-- Real-time notifications
-- Audit logging
-- Automated reporting
-- Secure authentication and authorization
+## Automated checks
 
-## Planned Technology Stack
+Run `python scripts/validate_requirements.py` from the repository root with Python 3. The script uses the standard library.
 
-### Frontend
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- TanStack Query
-- Zustand
+The current baseline has **177 unique identifiers** across 50 functional requirements, 25 non-functional requirements, 10 business rules, 12 access-control entries, 30 user stories and 50 acceptance criteria.
 
-### Backend
-- C#
-- ASP.NET Core
-- Entity Framework Core
-- RESTful API
-- SignalR
-
-### Database
-- PostgreSQL
-- Redis
-
-### Artificial Intelligence
-- Python
-- FastAPI
-- Large Language Models (LLMs)
-- Retrieval-Augmented Generation (RAG)
-- Machine Learning
-
-### DevOps & Infrastructure
-- Docker
-- Docker Compose
-- GitHub Actions
-- Cloud Deployment
-
-### Testing
-- xUnit
-- Vitest
-- Playwright
-
-## Architecture
-
-The platform is planned to follow a modular monolith
-architecture with clearly separated business modules
-and tenant-level data isolation.
-
-## Development Roadmap
-
-- [ ] Requirements analysis
-- [ ] System architecture design
-- [ ] Database design
-- [ ] Frontend development
-- [ ] Backend development
-- [ ] Authentication and authorization
-- [ ] Multi-tenant architecture
-- [ ] Business modules
-- [ ] AI integration
-- [ ] Automated testing
-- [ ] CI/CD pipeline
-- [ ] Production deployment
-
-## Project Status
-
-Currently under development.
-
-## Author
-
-Öykü Kaya
-
-- GitHub: https://github.com/oykukaya0
-- Portfolio: https://oyku-portfolio.vercel.app/
+The [validator](scripts/validate_requirements.py) checks identifier consistency and references. It exits with status 1 on validation errors, so it can run in a CI job.
