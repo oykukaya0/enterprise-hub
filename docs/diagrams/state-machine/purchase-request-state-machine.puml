@@ -1,0 +1,97 @@
+
+@startuml
+
+title EnterpriseHub - Purchase Request State Machine Diagram
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+
+skinparam state {
+    BackgroundColor #EFF6FF
+    BorderColor #2563EB
+    FontColor #1E293B
+    StartColor #1E293B
+    EndColor #1E293B
+}
+
+hide empty description
+
+state "Draft" as Draft
+
+state "Pending Department\nApproval" as PendingDepartmentApproval
+
+state "Pending Financial\nApproval" as PendingFinancialApproval
+
+state "Approved" as Approved #DCFCE7
+
+state "In Procurement" as InProcurement
+
+state "Completed" as Completed #DCFCE7
+
+state "Rejected" as Rejected #FEE2E2
+
+state "Cancelled" as Cancelled #F1F5F9
+
+[*] --> Draft : Create request
+
+Draft --> PendingDepartmentApproval : Submit\n[Valid request and eligible approvers]
+
+Draft --> Cancelled : Cancel\n[Requester is owner]
+
+PendingDepartmentApproval --> Cancelled : Cancel\n[Owner and no decision recorded]
+
+PendingDepartmentApproval --> Rejected : Department rejection\n[Eligible department manager]
+
+PendingDepartmentApproval --> Approved : Department approval\n[Eligible manager and total < threshold]
+
+PendingDepartmentApproval --> PendingFinancialApproval : Department approval\n[Eligible manager and total >= threshold]
+
+PendingFinancialApproval --> Approved : Financial approval\n[Eligible finance manager]
+
+PendingFinancialApproval --> Rejected : Financial rejection\n[Eligible finance manager]
+
+Approved --> InProcurement : Start procurement\n[Authorized officer and all approvals completed]
+
+InProcurement --> Completed : Complete procurement\n[Authorized procurement officer]
+
+Completed --> [*]
+
+Rejected --> [*]
+
+Cancelled --> [*]
+
+note right of Draft
+  Only the request owner
+  may edit draft information.
+  Invalid submissions do not
+  change the request status.
+end note
+
+note right of PendingFinancialApproval
+  The threshold recorded at submission
+  determines whether financial approval
+  is required.
+end note
+
+note bottom of InProcurement
+  All protected transitions require:
+  - Valid tenant membership
+  - Server-side authorization
+  - Valid current state
+  - Prevention of self-approval
+  - Prevention of duplicate decisions
+  - Required audit records
+end note
+
+legend bottom
+  |= Color |= Meaning |
+  |<#EFF6FF>| Active state |
+  |<#DCFCE7>| Approved or completed |
+  |<#FEE2E2>| Rejected |
+  |<#F1F5F9>| Cancelled |
+endlegend
+
+@enduml
