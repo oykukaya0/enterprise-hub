@@ -1,0 +1,145 @@
+
+@startuml
+
+title EnterpriseHub - Purchase Request Activity Diagram
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam activityBackgroundColor #EFF6FF
+skinparam activityBorderColor #2563EB
+skinparam activityFontColor #1E293B
+skinparam activityDiamondBackgroundColor #FEF3C7
+skinparam activityDiamondBorderColor #D97706
+skinparam ArrowColor #64748B
+
+|Requester|
+start
+
+repeat
+  :Create or edit purchase request;
+
+  |System|
+  :Save request as Draft;
+
+  |Requester|
+  if (Cancel draft?) then (Yes)
+    |System|
+    :Set status to Cancelled;
+    :Record audit event;
+    stop
+  else (No)
+    |Requester|
+    :Submit purchase request;
+
+    |System|
+    :Validate ownership and tenant membership;
+    :Validate request items, quantities and costs;
+    :Calculate total estimated cost;
+    :Determine required approval steps;
+    :Verify eligible approvers;
+  endif
+
+  if (Submission valid?) then (Yes)
+    :Record applicable financial approval threshold;
+  else (No)
+    :Display validation errors;
+  endif
+
+repeat while (Submission invalid?) is (Yes) not (No)
+
+:Set status to PendingDepartmentApproval;
+:Record submission audit event;
+
+|System|
+:Wait for an eligible department decision
+or owner cancellation;
+
+note right
+  An unavailable approver must be replaced
+  by another eligible approver.
+
+  Self-approval is prohibited.
+
+  All protected actions require server-side
+  authorization and tenant validation.
+
+  Unauthorized actions are rejected without
+  changing the request status.
+end note
+
+if (Owner cancels before decision?) then (Yes)
+  :Set status to Cancelled;
+  :Record audit event;
+  stop
+else (No)
+
+  |Department Manager|
+  :Review purchase request;
+
+  if (Approve request?) then (Yes)
+    |System|
+    :Record department approval;
+  else (No)
+    |System|
+    :Record department rejection;
+    :Set status to Rejected;
+    :Record audit event;
+    stop
+  endif
+
+endif
+
+|System|
+if (Total >= recorded financial threshold?) then (Yes)
+
+  :Set status to PendingFinancialApproval;
+  :Record audit event;
+  :Wait for an eligible financial approver;
+
+  |Finance Manager|
+  :Review financial suitability;
+
+  if (Approve request?) then (Yes)
+    |System|
+    :Record financial approval;
+  else (No)
+    |System|
+    :Record financial rejection;
+    :Set status to Rejected;
+    :Record audit event;
+    stop
+  endif
+
+else (No)
+  |System|
+  :No financial approval required;
+endif
+
+|System|
+:Set status to Approved;
+:Record audit event;
+
+|Procurement Officer|
+:Start procurement processing;
+
+|System|
+:Validate procurement permission
+and complete approvals;
+:Set status to InProcurement;
+:Record audit event;
+
+|Procurement Officer|
+:Complete procurement processing;
+
+|System|
+:Set status to Completed;
+:Record audit event;
+
+|Requester|
+:View final request status;
+
+stop
+
+@enduml
